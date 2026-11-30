@@ -9,6 +9,12 @@ The names Arc, ArchBuilder, DraftBuilder, CivilBuilder, SolidBuilder, MeshBuilde
 Arc Review and Arc Hub, and the logos and icons that identify them, are marks of the project. The
 project makes no claim that any of them is registered.
 
+## Logos and icons
+
+The marks are supplied only as the artwork the project publishes. Which variants exist, the clear
+space and the smallest size each one keeps, the colors each one may appear in, and the visual form of
+the uses below are stated in the [logo and icon guidelines](docs/brand/logo-and-icon-guidelines.md).
+
 ## Permitted uses
 
 No permission is needed to:
