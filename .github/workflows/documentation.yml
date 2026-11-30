@@ -1,0 +1,101 @@
+---
+name: Arc documentation link check
+
+'on':
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Check relative Markdown links
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out caller
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Check relative links
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+          from urllib.parse import unquote, urlsplit
+
+          root = Path.cwd()
+
+          def without_code_fences(text):
+              result = []
+              fence = None
+              for line in text.splitlines():
+                  match = re.match(r"^\s*(`{3,}|~{3,})", line)
+                  if fence is None and match:
+                      fence = (match.group(1)[0], len(match.group(1)))
+                      continue
+                  if fence is not None:
+                      closing = re.match(r"^\s*(`+|~+)\s*$", line)
+                      if (
+                          closing
+                          and closing.group(1)[0] == fence[0]
+                          and len(closing.group(1)) >= fence[1]
+                      ):
+                          fence = None
+                      continue
+                  result.append(line)
+              return "\n".join(result)
+
+          destination_patterns = (
+              re.compile(
+                  r"^\s{0,3}\[[^\]]+\]:\s*(?:<([^>]+)>|(\S+))",
+                  re.MULTILINE,
+              ),
+              re.compile(r"\]\s*\(\s*(?:<([^>]+)>|([^\s)]+))"),
+              re.compile(
+                  r"""(?:href|src)\s*=\s*["']([^"']+)["']""",
+                  re.IGNORECASE,
+              ),
+          )
+          broken = []
+
+          for source in sorted(root.rglob("*.md")):
+              if ".git" in source.parts:
+                  continue
+              text = without_code_fences(source.read_text(encoding="utf-8"))
+              text = re.sub(r"`+[^`]*`+", "", text)
+              destinations = []
+              for pattern in destination_patterns:
+                  for match in pattern.finditer(text):
+                      destinations.append(
+                          next((part for part in match.groups() if part), "")
+                      )
+
+              for destination in destinations:
+                  parsed = urlsplit(destination)
+                  if parsed.scheme or destination.startswith("//"):
+                      continue
+                  path = unquote(parsed.path)
+                  if not path:
+                      continue
+                  target = (
+                      root / path.lstrip("/")
+                      if path.startswith("/")
+                      else source.parent / path
+                  )
+                  if not target.exists():
+                      broken.append((source.relative_to(root), destination))
+
+          if broken:
+              for source, destination in broken:
+                  print(
+                      f"::error file={source}::Broken relative link: "
+                      f"{destination}"
+                  )
+              sys.exit(1)
+          print("All relative Markdown links resolve.")
+          PY

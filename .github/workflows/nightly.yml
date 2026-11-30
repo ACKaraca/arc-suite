@@ -1,0 +1,48 @@
+---
+name: Arc nightly checks
+
+'on':
+  workflow_call:
+    inputs:
+      workspace-root:
+        description: Path to the Cargo workspace.
+        required: false
+        type: string
+        default: .
+
+permissions:
+  contents: read
+
+jobs:
+  nightly:
+    name: Corpus, fuzz, golden, benchmark, and conformance checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Check out caller
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Cache Cargo dependencies and build output
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            ${{ inputs.workspace-root }}/target
+          key: >-
+            ${{ runner.os }}-${{ runner.arch }}-cargo-nightly-${{ hashFiles(
+            format('{0}/Cargo.lock', inputs.workspace-root),
+            format('{0}/rust-toolchain.toml', inputs.workspace-root),
+            format('{0}/apps/reference-shell/Cargo.toml', inputs.workspace-root)
+            ) }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-cargo-nightly-
+
+      - name: Run nightly suite checks
+        run: cargo xtask nightly
+        working-directory: ${{ inputs.workspace-root }}

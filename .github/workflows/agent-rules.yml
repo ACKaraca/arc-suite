@@ -1,0 +1,128 @@
+---
+name: Arc agent-rules check
+
+'on':
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  agent-rules:
+    name: Check canonical agent-rules block
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out caller
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Check out canonical rules and history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: ACKaraca/arc-suite
+          ref: main
+          path: _arc-suite-rules
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Compare the AGENTS.md rules block
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          canonical_repo = Path("_arc-suite-rules")
+          canonical_path = "docs/engineering/agent-rules.md"
+          agents_path = Path("AGENTS.md")
+
+          def rules_block(content, path):
+              lines = content.splitlines(keepends=True)
+              starts = [
+                  index
+                  for index, line in enumerate(lines)
+                  if line.rstrip(b"\r\n") == b"## Suite rules"
+              ]
+              if len(starts) != 1:
+                  raise ValueError(
+                      f"{path} must contain exactly one "
+                      "'## Suite rules' heading"
+                  )
+              start = starts[0]
+              end = next(
+                  (
+                      index
+                      for index in range(start + 1, len(lines))
+                      if lines[index].rstrip(b"\r\n").startswith(b"## ")
+                  ),
+                  len(lines),
+              )
+              return b"".join(lines[start:end])
+
+          try:
+              local_text = agents_path.read_bytes()
+              local_block = rules_block(local_text, agents_path)
+              canonical_text = subprocess.check_output(
+                  [
+                      "git",
+                      "-C",
+                      str(canonical_repo),
+                      "show",
+                      f"main:{canonical_path}",
+                  ],
+              )
+              current_block = rules_block(canonical_text, canonical_path)
+
+              if local_block == current_block:
+                  print(
+                      "AGENTS.md matches the current "
+                      "canonical suite-rules block."
+                  )
+                  sys.exit(0)
+
+              revisions = subprocess.check_output(
+                  [
+                      "git",
+                      "-C",
+                      str(canonical_repo),
+                      "log",
+                      "--format=%H",
+                      "--",
+                      canonical_path,
+                  ],
+              ).decode("ascii").splitlines()
+              for revision in revisions:
+                  historical_text = subprocess.check_output(
+                      [
+                          "git",
+                          "-C",
+                          str(canonical_repo),
+                          "show",
+                          f"{revision}:{canonical_path}",
+                      ],
+                  )
+                  historical_path = f"{revision}:{canonical_path}"
+                  if local_block == rules_block(
+                      historical_text,
+                      historical_path,
+                  ):
+                      print(
+                          "::warning file=AGENTS.md::The suite-rules block "
+                          "matches an older canonical revision; "
+                          "synchronize it with arc-suite/main."
+                      )
+                      sys.exit(0)
+
+              print(
+                  "::error file=AGENTS.md::The suite-rules block differs "
+                  "from every canonical revision."
+              )
+              sys.exit(1)
+          except (OSError, ValueError, subprocess.CalledProcessError) as error:
+              print(f"::error file=AGENTS.md::{error}")
+              sys.exit(1)
+          PY
