@@ -3,6 +3,14 @@ name: Arc agent-rules check
 
 'on':
   workflow_call:
+    inputs:
+      canonical-ref:
+        description: >-
+          arc-suite commit or branch whose rules block is canonical. A caller in
+          arc-suite passes the commit under test.
+        required: false
+        type: string
+        default: main
 
 permissions:
   contents: read
@@ -23,7 +31,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: ACKaraca/arc-suite
-          ref: main
+          ref: ${{ inputs.canonical-ref }}
           path: _arc-suite-rules
           fetch-depth: 0
           persist-credentials: false
@@ -72,7 +80,7 @@ jobs:
                       "-C",
                       str(canonical_repo),
                       "show",
-                      f"main:{canonical_path}",
+                      f"HEAD:{canonical_path}",
                   ],
               )
               current_block = rules_block(canonical_text, canonical_path)

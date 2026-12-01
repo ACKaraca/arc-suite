@@ -24,3 +24,5 @@ jobs:
     uses: ./.github/workflows/agent-rules.yml
     permissions:
       contents: read
+    with:
+      canonical-ref: ${{ github.sha }}

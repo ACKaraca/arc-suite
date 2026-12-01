@@ -9,7 +9,7 @@ comparison and relative Markdown link check used by Arc repositories.
 |---|---|
 | `.github/workflows/ci.yml` | Runs `cargo xtask ci` with a 15-minute limit and caches Cargo data and the workspace build output, including the reference shell application. |
 | `.github/workflows/nightly.yml` | Runs `cargo xtask nightly` for corpus round trips, fuzzing, golden models, benchmarks and cross-repository conformance. |
-| `.github/workflows/agent-rules.yml` | Compares the root `AGENTS.md` suite-rules block with the current canonical text and its history. |
+| `.github/workflows/agent-rules.yml` | Compares the root `AGENTS.md` suite-rules block with the canonical text at `canonical-ref` (default `main`) and its history. The suite's own caller passes the commit under test, so a change to both rules files passes in its pull request. |
 | `.github/workflows/documentation.yml` | Fails when a relative Markdown link or local HTML `href`/`src` target does not resolve. |
 | `.github/workflows/arc-suite.yml` | Runs the documentation and agent-rules checks for changes to `arc-suite`; it does not build Rust code. |
 
