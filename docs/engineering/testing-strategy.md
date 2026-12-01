@@ -119,7 +119,9 @@ gate runs:
 
 Nightly workflows add corpus round trips, golden models, fuzzing, GPU image comparison, benchmarks and
 cross-repository conformance against the suite baseline. Target duration of the pull-request gate is
-under fifteen minutes with caching.
+under fifteen minutes with caching. The reusable workflows and caller contract are documented in the
+[shared CI workflow guide](ci-workflows.md); the reference shell application and `xtask` tasks are
+provided by `arc-core`.
 
 ## Flaky-test policy
 

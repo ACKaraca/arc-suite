@@ -40,6 +40,7 @@ The suite documents, one line each. Product-specific documentation lives in each
 | [engineering/dependency-policy.md](engineering/dependency-policy.md) | License allowlist, adding dependencies, FFI, forks, supply chain, asset attribution |
 | [engineering/clean-room-policy.md](engineering/clean-room-policy.md) | Permitted and prohibited inputs, derivation records, corpus admission |
 | [engineering/documentation-standards.md](engineering/documentation-standards.md) | Document set, style, capability identifiers, ADR and RFC templates, keeping documents true |
+| [engineering/ci-workflows.md](engineering/ci-workflows.md) | Shared reusable CI workflows, caller pinning, permissions, checks and repository protection |
 | [engineering/issue-workflow.md](engineering/issue-workflow.md) | Issue types, statuses, labels, milestones, definition of done |
 | [engineering/release-process.md](engineering/release-process.md) | Release trains, stages, signing, packaging, compatibility promise, support |
 

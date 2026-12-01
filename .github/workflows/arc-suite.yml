@@ -1,0 +1,26 @@
+---
+name: arc-suite documentation checks
+
+'on':
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  documentation:
+    name: Documentation links
+    uses: ./.github/workflows/documentation.yml
+    permissions:
+      contents: read
+
+  agent-rules:
+    name: Canonical agent rules
+    uses: ./.github/workflows/agent-rules.yml
+    permissions:
+      contents: read
