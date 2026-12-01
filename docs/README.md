@@ -11,6 +11,12 @@ The suite documents, one line each. Product-specific documentation lives in each
 | [roadmap.md](roadmap.md) | Suite phases 0 to 5 with goals, cross-repository dependencies and exit criteria |
 | [glossary.md](glossary.md) | Suite vocabulary |
 
+## Brand
+
+| Document | Contents |
+|---|---|
+| [brand/logo-and-icon-guidelines.md](brand/logo-and-icon-guidelines.md) | Logo and icon variants, clear space, minimum size, color, and the permitted and forbidden visual uses |
+
 ## Architecture
 
 | Document | Contents |
