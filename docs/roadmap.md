@@ -174,6 +174,7 @@ contract; MeshBuilder depends on `arc-mesh` and `arc-io-usd`.
 | `arc-hub` | Native mobile clients with offline field use; browser authoring through product browser builds; pipeline integrations built on the connectors |
 | `arc-connectors` | Connectors for native project files of BIM, mechanical CAD, civil and content-creation applications |
 | `arc-core` | Arc exchange package and its conformance suite; browser and mobile support in `arc-ui` and `arc-app` |
+
 **Dependencies.** Phase 4 exit; stage 2 collaboration depends on the operation journal and the Hub
 API change-set endpoints; GPU path tracing depends on the CPU reference integrator for parity tests;
 connectors depend on the Arc exchange package; browser and mobile builds depend on touch and
@@ -205,8 +206,7 @@ Assistance is introduced level by level as the surfaces it stands on exist
 ([assistance](architecture/assistance.md),
 [ADR-0019](adr/0019-assistance-levels-grounding-and-deterministic-checking.md)). Each product places
 its assistance capabilities in its own roadmap, after its manual workflows for the same task are in
-place. The checks below are non-gating acceptance checks of the track; they do not form part of a
-phase or product milestone's exit criteria.
+place. The checks below are acceptance checks of the track, not phase exit criteria.
 
 | Phase | Foundation and suite work | Product work | Acceptance check |
 |---|---|---|---|
