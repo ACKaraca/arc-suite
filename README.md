@@ -111,7 +111,7 @@ exposes the Arc Automation Protocol to scripts and tools. See
 | 2 | Building design and collaboration | ArchBuilder architectural core; Arc Hub documents module with web viewer; DWG write |
 | 3 | Engineering breadth | SolidBuilder; CivilBuilder; clash detection, 4D and takeoff; Hub product data |
 | 4 | Visualization and content | RenderBuilder; MeshBuilder; ArchBuilder structure and building services; DraftBuilder toolsets; Hub production tracking |
-| 5 | Depth and scale | Element-level multi-user editing; manufacturing and simulation; XR review; GPU path tracing; assistant workflows; exchange connectors; browser and mobile builds; electronics design |
+| 5 | Depth and scale | Element-level multi-user editing; manufacturing and simulation; XR review; GPU path tracing; exchange connectors; browser and mobile builds; electronics design |
 
 Phases end on exit criteria, not dates. See [docs/roadmap.md](docs/roadmap.md).
 

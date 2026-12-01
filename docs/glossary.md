@@ -38,6 +38,7 @@ Suite vocabulary used across Arc repositories. Product-specific terms are in eac
 | Fidelity level | View, data or edit: the extent to which a format is supported in one direction |
 | Golden model | A small project-owned model with independently computed expected results, used to test geometry and quantities |
 | Grounding | Tying an assistant's statements to sources the user can open: objects, derived results, help, standards and attachments, cited in the answer |
+| Grounding index | The local index of the product help, command catalog, glossary and the project's standards that the assistant host searches, built on the user's machine ([assistance](architecture/assistance.md#grounding-and-citations)) |
 | Headless | Running without windowing, GPU or UI; applies to CLI tools, Hub workers and tests |
 | Hub API | The HTTPS and WebSocket API of Arc Hub |
 | Layer (crate) | One of the levels L0 to L6 of `arc-core`; a crate depends only on lower layers |
@@ -53,6 +54,7 @@ Suite vocabulary used across Arc repositories. Product-specific terms are in eac
 | Prompt machine | The interactive part of a command that collects parameters from the user step by step |
 | Proposal | An ordered, scoped set of command invocations prepared by an assistant, previewed and checked against a base revision, and applied in whole or in part as one undoable step |
 | Provenance mark | The record on an object that an assistant-originated transaction created or changed it, cleared when a person reviews or edits the object |
+| Provider adapter | The stateless part of the assistant host that translates its tool loop to one documented model API style ([assistance](architecture/assistance.md#providers-and-deployment)) |
 | Readiness class | R1, R2 or R3: whether an assistance capability works with general models through the command surface, needs product engines or data first, or is research-grade |
 | Recovery journal | Continuously written record of unsaved changes used to restore work after an unexpected exit |
 | Regeneration | Recomputation of stale derived data by the dependency graph on worker threads |

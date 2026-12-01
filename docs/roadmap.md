@@ -174,7 +174,6 @@ contract; MeshBuilder depends on `arc-mesh` and `arc-io-usd`.
 | `arc-hub` | Native mobile clients with offline field use; browser authoring through product browser builds; pipeline integrations built on the connectors |
 | `arc-connectors` | Connectors for native project files of BIM, mechanical CAD, civil and content-creation applications |
 | `arc-core` | Arc exchange package and its conformance suite; browser and mobile support in `arc-ui` and `arc-app` |
-| All products | Assistant workflows |
 
 **Dependencies.** Phase 4 exit; stage 2 collaboration depends on the operation journal and the Hub
 API change-set endpoints; GPU path tracing depends on the CPU reference integrator for parity tests;
@@ -193,8 +192,6 @@ validation suite the wrapped engine passes.
   one GPU vendor.
 - A reviewer group meets in an XR session around a federated model and records issues that appear in
   Arc Hub.
-- A user asks the assistant to perform a multi-step modeling task, reviews the previewed commands and
-  applies them as one undoable transaction, with no document content sent until confirmed.
 - A model authored in another BIM application is transferred to ArchBuilder through a connector,
   edited, and transferred back; identifiers are kept in both directions and each transfer produces a
   loss report.
@@ -218,4 +215,4 @@ place. The checks below are acceptance checks of the track, not phase exit crite
 | 2 | Assistant host and panel in `arc-app` for levels A1 to A3; provider adapters; send preview, redaction and the assistance log; attach mode with approval; origin and provenance records once ADR-0020 is accepted | DraftBuilder A1 to A3; Arc Review A1; ArchBuilder checkers and task suites | A drafter asks for door dimensions on a sheet, reviews the proposal with checker findings, applies part of it as one undo step, and history shows the transaction with its assistant origin |
 | 3 | A4 runs through the headless CLI and Hub jobs with budgets; hand-off notes in exchange packages and Hub issues | ArchBuilder A1 to A3; Arc Review clash grouping and issue drafting; Arc Hub permission-aware questions; SolidBuilder and CivilBuilder checkers and task suites | A coordinator asks Arc Review to group the clashes of a run, accepts the grouping, and the issues created in Arc Hub carry provenance marks until a person reviews them |
 | 4 | Hand-off notes resolve objects across exchange packages; image input for checkers that compare views | SolidBuilder and CivilBuilder A1 to A3; MeshBuilder and RenderBuilder A1 and A2 | A civil engineer asks for alignment options under the project's design criteria and each option is shown with the criteria checker's findings before any is applied |
-| 5 | Proposals and provenance in change sets during multi-user editing; agent runs over several products through external clients | Readiness class R2 capabilities across products; A4 runs | The phase 5 exit criterion on a multi-step assisted task, and an A4 run over a set of documents whose result is merged only after review |
+| 5 | Proposals and provenance in change sets during multi-user editing; agent runs over several products through external clients | Readiness class R2 capabilities across products; A4 runs | An A4 run over a set of documents produces a reviewable result that is merged only after explicit user review |

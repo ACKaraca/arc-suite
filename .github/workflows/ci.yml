@@ -1,0 +1,49 @@
+---
+name: Arc CI gate
+
+'on':
+  workflow_call:
+    inputs:
+      workspace-root:
+        description: >-
+          Path to the workspace containing the reference shell application.
+        required: false
+        type: string
+        default: .
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: Pull request gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Check out caller
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Cache Cargo dependencies and build output
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            ${{ inputs.workspace-root }}/target
+          key: >-
+            ${{ runner.os }}-${{ runner.arch }}-cargo-${{ hashFiles(
+            format('{0}/Cargo.lock', inputs.workspace-root),
+            format('{0}/rust-toolchain.toml', inputs.workspace-root),
+            format('{0}/apps/reference-shell/Cargo.toml', inputs.workspace-root)
+            ) }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-cargo-
+
+      - name: Run the suite gate
+        run: cargo xtask ci
+        working-directory: ${{ inputs.workspace-root }}

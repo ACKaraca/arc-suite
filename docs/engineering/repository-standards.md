@@ -90,7 +90,8 @@ Every repository protects `main`:
 - signed tags for releases, created only by the release pipeline.
 
 Reusable CI workflows are maintained in `arc-suite` under `.github/workflows/`. Callers pin them by
-tag; release and signing workflows are never called by branch name.
+exact version tag; release and signing workflows are never called by branch name. The workflows and
+caller contract are defined in the [shared CI workflow guide](ci-workflows.md).
 
 ## Suite baseline and the arc-core pin
 

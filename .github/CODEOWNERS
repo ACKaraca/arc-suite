@@ -1,0 +1,3 @@
+/.github/CODEOWNERS @ahmetcemkaraca
+/.github/workflows/ @ahmetcemkaraca
+/docs/engineering/ci-workflows.md @ahmetcemkaraca
