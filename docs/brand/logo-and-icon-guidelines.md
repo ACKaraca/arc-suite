@@ -36,7 +36,7 @@ Each mark exists in these variants and in no others.
 | Color | The mark in the brand colorway | Screens, packaging and process color print |
 | Black | Solid black silhouette | Single-color print, engraving, stamps and forms |
 | White | Solid white silhouette | Dark backgrounds and photographs |
-| Reduced | The same drawing with the small details removed | Any placement where the mark is 24 px or smaller |
+| Reduced | The same drawing with the small details removed | Any placement where the mark is smaller than 24 px |
 
 The reduced variant exists because the fine details of the color drawing close up at small sizes. It
 keeps the silhouette of the mark, so a reader recognizes it beside the larger variants.
@@ -124,7 +124,8 @@ visual forms of those uses.
 These uses are not permitted:
 
 1. As the icon, favicon, avatar or store listing of anything the project does not publish.
-2. In a build made from modified source code, or packaged differently from the official builds.
+2. In a build made from modified source code, or packaged differently from the official builds,
+   unless the trademark policy permits it.
 3. Combined with another mark to make a new mark, a badge or a lockup.
 4. Redrawn, recolored, rotated, skewed, stretched, cropped, or given text, effects or an enclosing
    shape.
@@ -136,8 +137,8 @@ These uses are not permitted:
 ## Files and formats
 
 - Each mark is kept as an SVG master, one file per variant, in this repository under
-  `assets/brand/<mark>/`. Its origin and license are recorded where the [repository
-  standards](../engineering/repository-standards.md#required-root-files) require them.
+  `assets/brand/<mark>/`. Its origin and license are recorded, as the [agent rules](../engineering/agent-rules.md) require
+  for every asset.
 - Screen bitmaps are generated from the master at 16, 20, 24, 32, 48, 64, 128, 256, 512 and 1024 px.
   A bitmap is never enlarged to reach a size; the size is generated again.
 - Application tiles are delivered as square PNG files with opaque edges, and the platform icon
