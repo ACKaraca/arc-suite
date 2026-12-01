@@ -21,7 +21,8 @@ docs/
   engineering/    agent rules and the suite engineering standards
   adr/            suite ADRs 0001-0021, index and template
   rfcs/           RFC process, template, accepted RFCs
-.github/workflows/  reusable CI workflows for all repositories (target; added with phase 0)
+  brand/          logo and icon guidelines
+.github/workflows/  reusable CI workflows for all repositories (docs/engineering/ci-workflows.md)
 ```
 
 ## Commands
