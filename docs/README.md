@@ -35,6 +35,7 @@ The suite documents, one line each. Product-specific documentation lives in each
 |---|---|
 | [engineering/agent-rules.md](engineering/agent-rules.md) | Canonical suite rules for contributors and coding agents, rationale, change procedure |
 | [engineering/repository-standards.md](engineering/repository-standards.md) | Layout, naming, required files, branch protection, suite baseline, versioning, labels |
+| [engineering/product-baseline.md](engineering/product-baseline.md) | Rules every product follows from its first feature: files, undo, tolerances, errors, interface, tests, placement of shared code |
 | [engineering/coding-standards.md](engineering/coding-standards.md) | Rust style, lints, errors, concurrency, performance, parsers, logging, localization |
 | [engineering/testing-strategy.md](engineering/testing-strategy.md) | Test pyramid, required tests, snapshots, corpora, golden models, fuzzing, budgets, CI gate |
 | [engineering/dependency-policy.md](engineering/dependency-policy.md) | License allowlist, adding dependencies, FFI, forks, supply chain, asset attribution |
