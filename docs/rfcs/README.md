@@ -55,7 +55,7 @@ it. RFC numbers start at 0001.
 
 | RFC | Title | Status |
 |---|---|---|
-| [0001](0001-product-baseline.md) | Product baseline | Proposed |
+| [0001](0001-product-baseline.md) | Product baseline | Accepted |
 
 ## Template
 

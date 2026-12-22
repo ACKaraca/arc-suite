@@ -3,10 +3,10 @@
 Adopt one short set of rules that every product follows from its first feature, so that products can
 be developed before the foundation is complete without diverging.
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Author:** ahmetcemkaraca
 - **Affected repositories:** `arc-suite`, `arc-core`, every product repository
-- **Comment period:** set by a suite maintainer
+- **Comment period:** waived by the suite maintainer
 
 ## Motivation
 
@@ -55,4 +55,5 @@ brought in line when it is changed for another reason, except for the implementa
 
 ## Decision
 
-Filled in at decision.
+Accepted by the suite maintainer, ahmetcemkaraca, without a comment period: the project has one
+maintainer and no objection was open.
