@@ -53,6 +53,10 @@ Only *Accepted* RFCs constrain work. A *Draft* or *Proposed* RFC is never cited 
 Each RFC is listed here, in number order with its title and status, by the pull request that adds
 it. RFC numbers start at 0001.
 
+| RFC | Title | Status |
+|---|---|---|
+| [0001](0001-product-baseline.md) | Product baseline | Proposed |
+
 ## Template
 
 ```markdown
