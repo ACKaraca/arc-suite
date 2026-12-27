@@ -29,6 +29,7 @@ than restating these.
 | [0019](0019-assistance-levels-grounding-and-deterministic-checking.md) | Assistance levels, grounding and deterministic checking | Proposed (approved in principle); extends 0014; needs an RFC |
 | [0020](0020-assistant-provenance-and-command-policy.md) | Assistant provenance and command policy | Proposed (approved in principle); needs an RFC |
 | [0021](0021-name-comparison.md) | Name comparison across documents | Proposed; needs an RFC |
+| [0022](0022-two-assistance-layers.md) | Two assistance layers, open and member service | Proposed; extends 0014 and 0019; needs an RFC |
 
 ## Rules
 
