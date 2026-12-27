@@ -109,8 +109,9 @@ Arc's own commands ([ADR-0014](../adr/0014-assistance-is-optional-and-provider-n
 - **Data stays local.** No document content leaves the machine without an explicit user action. The
   panel shows what will be sent before it is sent, and the user can restrict the assistant to
   metadata, selection or nothing.
-- **Outside the repositories.** Hosted assistant services are not part of the open-source
-  repositories.
+- **Two layers.** The open layer, with the user's own model access, is complete and part of every
+  application. An optional member service is operated outside the open-source repositories and
+  reached through a published contract ([assistance layers](assistance.md#assistance-layers)).
 
 The levels of assistance, the tool surface, grounding, the validation loop, provenance, data
 handling, budgets, evaluation and safety rules are specified in [assistance](assistance.md).

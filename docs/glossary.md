@@ -10,8 +10,10 @@ Suite vocabulary used across Arc repositories. Product-specific terms are in eac
 | Arc exchange package | The open, documented container through which connectors and Arc products exchange data with other applications in both directions |
 | Arc Scene | The renderer-neutral scene description and session protocol through which products obtain photoreal rendering from RenderBuilder |
 | `arc-core` | The foundation repository holding all shared crates |
+| Assistance layer | One of the open layer, part of every application and used with the user's own model access, and the member service, an optional service operated outside the repositories ([assistance](architecture/assistance.md#assistance-layers)) |
 | Assistance level | One of A1 explain and search, A2 propose with preview, A3 act under approval, A4 batch and agent runs; it bounds what an assistant may do in a session ([assistance](architecture/assistance.md#levels-of-assistance)) |
 | Assistance log | The local record of assistant requests, data sent, tools called, proposals and outcomes |
+| Assistance service contract | The published, versioned interface through which an application uses an assistance service while tools, checks and approval stay in the application ([assistance](architecture/assistance.md#assistance-service-contract)) |
 | Assistance task suite | A product's set of assistance tasks built from its reference workflows, each with a fixture, a request in English and Turkish and a deterministic acceptance check |
 | Assistant host | The part of an application that runs the assistant's conversation and tool loop and enforces its level, scope, data envelope and budgets |
 | Assistant panel | Optional panel through which a user-configured AI provider proposes commands for preview and explicit apply |

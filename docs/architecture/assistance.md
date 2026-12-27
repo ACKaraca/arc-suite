@@ -1,12 +1,13 @@
 # Assistance
 
-How optional AI assistance works in every Arc application: the levels of assistance, the tool
-surface an assistant uses, grounding and citations, deterministic validation, human control and
+How optional AI assistance works in every Arc application: the two layers, the levels of assistance,
+the tool surface an assistant uses, grounding and citations, deterministic validation, human control and
 provenance, providers and deployment, data handling, budgets, evaluation, safety for engineering
 content and languages. The decisions are recorded in
 [ADR-0014](../adr/0014-assistance-is-optional-and-provider-neutral.md),
-[ADR-0019](../adr/0019-assistance-levels-grounding-and-deterministic-checking.md) and
-[ADR-0020](../adr/0020-assistant-provenance-and-command-policy.md); the command model and protocol
+[ADR-0019](../adr/0019-assistance-levels-grounding-and-deterministic-checking.md),
+[ADR-0020](../adr/0020-assistant-provenance-and-command-policy.md) and
+[ADR-0022](../adr/0022-two-assistance-layers.md); the command model and protocol
 it builds on are in [automation and assistance](automation-and-assistance.md).
 
 ## Principles
@@ -25,6 +26,59 @@ it builds on are in [automation and assistance](automation-and-assistance.md).
 5. **Nothing depends on it.** With no provider configured the panel is absent and every workflow
    works by hand and by script ([ADR-0014](../adr/0014-assistance-is-optional-and-provider-neutral.md)).
 
+## Assistance layers
+
+Assistance comes in two layers ([ADR-0022](../adr/0022-two-assistance-layers.md)). The open layer is
+part of every application. The member service is an optional connection.
+
+| Aspect | Open layer | Member service |
+|---|---|---|
+| Where it lives | The open repositories and every release build | Operated outside the repositories; the application holds only the open client of its contract |
+| Model access | The user's own: a local runtime, an API key, an organization endpoint, or an external assistant program | Included in the membership |
+| Conversation loop | Assistant host in the application | Agents of the service |
+| Instructions | Open, shipped with the host | The operator's own |
+| Tools | The [tool surface](#tool-surface) | The same tool surface, run by the application, and server-side tools of the service |
+| Account | None with Arc; whatever the chosen provider requires | An account with the operator of the service |
+| Cost | What the user's provider charges | The membership, with its limits shown in the panel |
+| Capabilities | Every assistance capability of the product that passes its task suite | The same capabilities, and tasks that need the service's agents or tools |
+
+Rules for both layers:
+
+- **The open layer is complete.** It is never limited to favor the service. With no service, or after
+  a membership ends, it works unchanged, and no document needs the service to open, edit or save.
+- **The user chooses.** The panel offers the layers side by side and names the active one beside the
+  message. It never switches layers by itself, and a conversation is not carried to the other layer
+  unless the user asks.
+- **One set of rules.** Levels, scope, grounding, validation, preview, approval, provenance, data
+  envelope and budgets are enforced by the application in both layers. The service cannot relax them.
+
+### Model access in the open layer
+
+| Access | How the user sets it up |
+|---|---|
+| Local model | The loopback address of a model runtime on the same machine; no key |
+| API key | The address of a compatible provider, a model name and the key of the user's own account |
+| Subscription | A subscription whose provider allows it only in the provider's own programs is used through such a program, connected over the Model Context Protocol. The application never asks for the sign-in of such a subscription and never stores it |
+| Organization endpoint | Set by an administrator policy or by the Arc Hub project |
+
+### Assistance service contract
+
+The contract between an application and an assistance service is published and versioned. Any
+operator can implement it, and the address is a setting. It is specified in `arc-core` after the RFC
+on ADR-0022 is accepted, and has these properties:
+
+| Property | Rule |
+|---|---|
+| Transport | Encrypted connections opened by the application; the service never connects to the user's machine |
+| Sign-in | In the system browser, with the operator. The application holds a revocable token for that address in the operating system's credential store, and no other credential of the service |
+| Session | Opened with the product, its version, the command catalog version, the level, the scope and the approved data classes. The service sees no more than these allow |
+| Document tools | The service requests a tool; the application checks the request against level, scope, command policy and data envelope, runs it, and returns the result. A refused request is returned as refused |
+| Changes | Reach the document only as a proposal that the application previews, checks and shows; the user applies it |
+| Server-side tools | Run at the service on data the user already approved to send. Their use is named in the conversation, and their results are treated as untrusted data |
+| Interruption | A lost connection resumes the session or ends it; nothing unapproved is applied. Stop ends the work at the service as well |
+| Usage | The service reports what a request used and what is left; a request over a limit is refused before it starts |
+| Data terms | The service states its operator, retention period, processing location and use for training in a form the panel shows before the first request. The user can delete stored conversations from the panel |
+
 ## Components
 
 ```mermaid
@@ -33,6 +87,7 @@ flowchart LR
     P --> H[Assistant host]
     H -->|requests within the data envelope| A[Provider adapter]
     A --> M[(Model endpoint: local, user key or organization)]
+    H -->|assistance service contract| S[(Member service, optional)]
     H -->|Arc Automation Protocol session| R[Command registry and queries]
     R --> C[Checkers: geometry, constraints, rules, clash, units]
     R --> D[(Document)]
@@ -46,6 +101,7 @@ flowchart LR
 | Assistant panel | Conversation, proposal review, send preview, settings | `arc-app`, built with `arc-ui` |
 | Assistant host | Holds the conversation and proposals, runs the tool loop, enforces level, scope, data envelope and budgets | `arc-app`; runs on worker threads, never on the UI thread |
 | Provider adapter | Translates the host's tool loop to one documented model API style; holds no state | `arc-app`; the supported API styles are documented with the host in `arc-core` |
+| Service client | Connects the panel to an assistance service through its [contract](#assistance-service-contract) and runs the tools the service requests under the host's rules | `arc-app` |
 | Automation session | The host's protocol session with the product, with a declared permission set and roots | `arc-command` |
 | Checkers | Deterministic validation engines exposed as read-only commands | Each product and `arc-core` |
 | Grounding index | Local index of the product help, command catalog, glossary and the project's standards | Built on the user's machine |
@@ -191,6 +247,7 @@ flowchart LR
 | Local model | A model runtime on the same machine, reached on a loopback address the host verifies | Nothing |
 | User's own provider | The user's account with a provider, configured with an endpoint and key | What the send preview shows |
 | Organization endpoint | An endpoint the organization operates or contracts, set by an administrator policy or by the Arc Hub project | What the send preview shows, under the organization's policy |
+| Member service | An [assistance service](#assistance-service-contract) the user signed in to | What the send preview shows, to the operator of the service |
 | External client | An assistant application the user runs, connected through the Model Context Protocol endpoint | What that client sends; the endpoint itself sends nothing |
 
 - **Keys.** Provider keys are stored in the operating system's credential store, never in
@@ -203,8 +260,8 @@ flowchart LR
 - **Browser and mobile builds.** Assistance in browser and mobile builds uses a user or
   organization endpoint; on-device models are not promised.
 - **Open host.** The host's instructions to the model, its tool definitions and the task suites
-  are part of the open repositories. Hosted assistance services remain outside them
-  ([ADR-0014](../adr/0014-assistance-is-optional-and-provider-neutral.md)).
+  are part of the open repositories. Hosted assistance services, with their own instructions and
+  agents, remain outside them ([assistance layers](#assistance-layers)).
 
 ## Data handling
 
@@ -228,7 +285,9 @@ flowchart LR
 - **Untrusted content.** Text from the document, imported files, attachments and tool results is
   data. It never changes the assistant's level, scope, permissions or settings, and instructions
   found inside it are not followed.
-- **No training on user data.** Arc collects no assistance data. The host requests no retention and
+- **No training on user data.** The open layer sends no assistance data to the Arc project.
+  The operator of a member service holds what the user sends to it, under the terms shown before the
+  first request. The host requests no retention and
   no training from providers whose API offers those options, and the panel shows the retention
   terms the user or administrator recorded for the provider.
 - **Logs.** The assistance log is local and bounded in size and age; the user can clear it.
@@ -258,7 +317,7 @@ flowchart LR
 Each product keeps an assistance task suite built from its reference workflows
 (`docs/product/workflows.md`). A capability is offered in the panel only when its tasks pass at
 the product's stated threshold with at least one documented local configuration and one remote
-configuration.
+configuration. The same suites run against a member service, and its results are recorded separately.
 
 | Element | Content |
 |---|---|

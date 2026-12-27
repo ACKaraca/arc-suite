@@ -19,7 +19,7 @@ docs/
   vision.md  products.md  roadmap.md  glossary.md
   architecture/   overview, contracts, interoperability, collaboration, automation, assistance, user experience
   engineering/    agent rules and the suite engineering standards
-  adr/            suite ADRs 0001-0021, index and template
+  adr/            suite ADRs 0001-0022, index and template
   rfcs/           RFC process, template, accepted RFCs
   brand/          logo and icon guidelines
 .github/workflows/  reusable CI workflows for all repositories (docs/engineering/ci-workflows.md)
